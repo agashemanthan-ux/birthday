@@ -37,7 +37,7 @@ export default function App() {
   
   // Photo Slideshow configurations for landing page circular frame
   const [photoIndex, setPhotoIndex] = useState(0)
-  const slideshowPhotos = ['/photo1.jpg', '/photo2.jpg', '/photo3.jpg', '/photo4.jpg', '/smitha.jpg']
+  const slideshowPhotos = ['/photo1.jpg', '/photo2.jpg', '/photo3.jpg', '/photo4.jpg', '/photo5.jpg', '/smitha.jpg']
 
   // All memory photos for the Polaroid Grid (3 per row)
   const memoriesPhotos = [
@@ -46,7 +46,8 @@ export default function App() {
     { src: '/photo1.jpg', caption: 'Rooftop Radiance 🌸', rotate: 'rotate-2' },
     { src: '/photo2.jpg', caption: 'Festive Joy 🌟', rotate: '-rotate-1' },
     { src: '/photo3.jpg', caption: 'Elegant Pose 💫', rotate: 'rotate-3' },
-    { src: '/photo4.jpg', caption: 'Sweet Surprise 💖', rotate: '-rotate-2' }
+    { src: '/photo4.jpg', caption: 'Sweet Surprise 💖', rotate: '-rotate-2' },
+    { src: '/photo5.jpg', caption: 'Cherished Bonding 🤗', rotate: 'rotate-1' }
   ]
   
   // Immersive Experience States (Page 2)
