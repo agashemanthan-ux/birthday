@@ -62,6 +62,23 @@ export default function App() {
   const isDrawingRef = useRef(false)
   const mp3AudioRef = useRef(null)
 
+  // Preload all high-res photos and heavy assets eagerly at startup to make them load instantly in the app
+  useEffect(() => {
+    const assetsToPreload = [
+      '/smitha.jpg',
+      '/saree.jpg',
+      '/photo1.jpg',
+      '/photo2.jpg',
+      '/photo3.jpg',
+      '/photo4.jpg',
+      '/flower.png'
+    ]
+    assetsToPreload.forEach((src) => {
+      const img = new Image()
+      img.src = src
+    })
+  }, [])
+
   // Initialize audio file ref
   useEffect(() => {
     mp3AudioRef.current = new Audio('/song2.mp3')
