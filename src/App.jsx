@@ -38,6 +38,16 @@ export default function App() {
   // Photo Slideshow configurations for landing page circular frame
   const [photoIndex, setPhotoIndex] = useState(0)
   const slideshowPhotos = ['/photo1.jpg', '/photo2.jpg', '/photo3.jpg', '/photo4.jpg', '/smitha.jpg']
+
+  // All memory photos for the Polaroid Grid (3 per row)
+  const memoriesPhotos = [
+    { src: '/smitha.jpg', caption: 'Sweet Smile 😊', rotate: 'rotate-1' },
+    { src: '/saree.jpg', caption: 'Traditional Grace ✨', rotate: '-rotate-2' },
+    { src: '/photo1.jpg', caption: 'Rooftop Radiance 🌸', rotate: 'rotate-2' },
+    { src: '/photo2.jpg', caption: 'Festive Joy 🌟', rotate: '-rotate-1' },
+    { src: '/photo3.jpg', caption: 'Elegant Pose 💫', rotate: 'rotate-3' },
+    { src: '/photo4.jpg', caption: 'Sweet Surprise 💖', rotate: '-rotate-2' }
+  ]
   
   // Immersive Experience States (Page 2)
   const [activeTab, setActiveTab] = useState('letter') // 'letter', 'cake', 'memories', 'gift'
@@ -802,51 +812,42 @@ export default function App() {
               </div>
             )}
 
-            {/* TAB CONTENT: AUTOMATED POLAROID SLIDESHOW */}
+            {/* TAB CONTENT: POLAROID GRID (3 PHOTOS PER ROW ON LARGE SCREENS) */}
             {activeTab === 'memories' && (
               <div className="flex flex-col items-center w-full z-10 py-2">
                 <h3 className="font-bubble text-2xl md:text-3xl text-outline-thin text-[#ee6073] drop-shadow-[2px_2px_0px_rgba(0,0,0,1)] text-center mb-1">
                   Sweet Memories
                 </h3>
                 <p className="text-xs text-indigo-900/60 font-bold mb-6 text-center uppercase tracking-wider">
-                  📸 Slide show of beautiful smiles changing smoothly every 2 seconds 📸
+                  📸 Click on any Polaroid card to shower magical confetti! 📸
                 </p>
 
-                {/* Center-staged Premium Polaroid Card */}
-                <div 
-                  className="w-64 md:w-72 bg-white border-2 border-black p-4 pb-6 box-shadow-thick rotate-2 hover:rotate-0 hover:scale-102 transition-all relative cursor-pointer"
-                  onClick={() => triggerConfetti('basic')}
-                >
-                  {/* Retro sticky tape decoration at the top */}
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 bg-yellow-100/70 border-x border-black/10 rotate-1 shadow-sm z-20"></div>
+                {/* Grid layout containing 3 photos per row on md+ screens */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 w-full max-w-4xl px-2 mt-4">
+                  {memoriesPhotos.map((photo, index) => (
+                    <div 
+                      key={index}
+                      className={`bg-white border-2 border-black p-4 pb-6 box-shadow-thick transition-all relative cursor-pointer transform hover:scale-105 active:scale-98 hover:rotate-0 hover:z-20 ${photo.rotate}`}
+                      onClick={() => triggerConfetti(index % 2 === 0 ? 'basic' : 'stars')}
+                    >
+                      {/* Retro sticky tape decoration at the top */}
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 bg-yellow-100/70 border-x border-black/10 rotate-1 shadow-sm z-20"></div>
 
-                  {/* Photo Container with smooth cross-fade slideshow */}
-                  <div className="w-full h-64 md:h-72 border-2 border-black rounded-lg overflow-hidden bg-slate-100 relative">
-                    {slideshowPhotos.map((photo, index) => (
-                      <img 
-                        key={photo}
-                        src={photo} 
-                        alt="Memories" 
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                          index === photoIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-                        }`}
-                      />
-                    ))}
-                    
-                    {/* Badge showing slide number */}
-                    <div className="absolute top-2 right-2 bg-black/75 text-white rounded-full px-2 py-0.5 text-[10px] font-bold z-30">
-                      {photoIndex + 1}/{slideshowPhotos.length}
+                      {/* Photo Container */}
+                      <div className="w-full aspect-square border-2 border-black rounded-lg overflow-hidden bg-slate-100 relative">
+                        <img 
+                          src={photo.src} 
+                          alt={photo.caption} 
+                          className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        />
+                      </div>
+                      
+                      {/* Caption */}
+                      <h4 className="font-handwritten text-[#ee6073] text-base md:text-lg text-center mt-4 font-semibold whitespace-nowrap overflow-hidden text-ellipsis">
+                        {photo.caption}
+                      </h4>
                     </div>
-                  </div>
-                  
-                  {/* Smoothened Caption that changes with photoIndex */}
-                  <h4 className="font-handwritten text-[#ee6073] text-xl text-center mt-5 font-semibold">
-                    {photoIndex === 0 && "Rooftop Radiance 🌸"}
-                    {photoIndex === 1 && "Festive Joy 🌟"}
-                    {photoIndex === 2 && "Traditional Grace ✨"}
-                    {photoIndex === 3 && "Sweet Surprise 💖"}
-                    {photoIndex === 4 && "Smitha Ma'am 🍎"}
-                  </h4>
+                  ))}
                 </div>
               </div>
             )}
