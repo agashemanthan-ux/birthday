@@ -526,7 +526,7 @@ export default function App() {
                 </div>
 
                 {/* Interactive Speech Bubble saying Best Ma'am! */}
-                <div className="absolute top-1/4 right-2 bg-white border-2 border-black rounded-2xl px-2.5 py-1.5 box-shadow-retro z-20 animate-bounce">
+                <div className="absolute top-1/4 left-46 bg-white border-2 border-black rounded-2xl px-2.5 py-1.5 box-shadow-retro z-20 animate-bounce">
                   <div className="flex items-center gap-1 font-bubble text-xs font-bold text-pink-600">
                     <span>Best Ma'am!</span>
                     <Sparkles className="w-3.5 h-3.5 text-yellow-500 fill-yellow-200 stroke-black" />
